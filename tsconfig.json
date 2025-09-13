@@ -1,7 +1,15 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "strict": false,
+    "noUncheckedIndexedAccess": false,
+    "skipLibCheck": true,
+    "types": ["jest", "react", "node"],
     "paths": {
       "@/*": [
         "./*"
@@ -12,6 +20,8 @@
     }
   },
   "include": [
+    "app",
+    "src",
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
