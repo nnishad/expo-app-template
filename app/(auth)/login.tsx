@@ -39,7 +39,7 @@ export default function LoginScreen() {
         isDisabled={!valid || loading}
         onPress={async () => {
           const ok = await login(email, password);
-          if (ok) router.replace('/home');
+          if (ok) router.replace('/(home)');
         }}
       >
         <ButtonText>Log in</ButtonText>
