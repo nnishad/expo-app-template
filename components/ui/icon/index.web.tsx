@@ -33,8 +33,7 @@ export const Icon = React.forwardRef<
   if (typeof size === 'number') {
     return (
       <UIIcon
-        // @ts-expect-error : TODO: fix this
-        ref={ref}
+        ref={ref as any}
         {...props}
         className={iconStyle({ class: className })}
         size={size}
@@ -46,8 +45,7 @@ export const Icon = React.forwardRef<
   ) {
     return (
       <UIIcon
-        // @ts-expect-error : TODO: fix this
-        ref={ref}
+        ref={ref as any}
         {...props}
         className={iconStyle({ class: className })}
       />
@@ -55,8 +53,7 @@ export const Icon = React.forwardRef<
   }
   return (
     <UIIcon
-      // @ts-expect-error : TODO: fix this
-      ref={ref}
+      ref={ref as any}
       {...props}
       className={iconStyle({ size, class: className })}
     />
@@ -88,8 +85,7 @@ const createIconUI = ({ ...props }: ParameterTypes) => {
     }, [className, inComingprops?.style]);
     return (
       <NewUIIcon
-        // @ts-expect-error : TODO: fix this
-        ref={ref}
+        ref={ref as any}
         {...inComingprops}
         className={calculateClassName}
       />

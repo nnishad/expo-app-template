@@ -78,7 +78,7 @@ type IAvatarProps = Omit<
   VariantProps<typeof avatarStyle>;
 
 const Avatar = React.forwardRef<
-  React.ComponentRef<typeof UIAvatar>,
+  any,
   IAvatarProps
 >(function Avatar({ className, size = 'md', ...props }, ref) {
   return (
@@ -95,7 +95,7 @@ type IAvatarBadgeProps = React.ComponentPropsWithoutRef<typeof UIAvatar.Badge> &
   VariantProps<typeof avatarBadgeStyle>;
 
 const AvatarBadge = React.forwardRef<
-  React.ComponentRef<typeof UIAvatar.Badge>,
+  any,
   IAvatarBadgeProps
 >(function AvatarBadge({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -120,7 +120,7 @@ type IAvatarFallbackTextProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof avatarFallbackTextStyle>;
 const AvatarFallbackText = React.forwardRef<
-  React.ComponentRef<typeof UIAvatar.FallbackText>,
+  any,
   IAvatarFallbackTextProps
 >(function AvatarFallbackText({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -144,7 +144,7 @@ type IAvatarImageProps = React.ComponentPropsWithoutRef<typeof UIAvatar.Image> &
   VariantProps<typeof avatarImageStyle>;
 
 const AvatarImage = React.forwardRef<
-  React.ComponentRef<typeof UIAvatar.Image>,
+  any,
   IAvatarImageProps
 >(function AvatarImage({ className, ...props }, ref) {
   return (
@@ -154,10 +154,9 @@ const AvatarImage = React.forwardRef<
       className={avatarImageStyle({
         class: className,
       })}
-      // @ts-expect-error : This is a workaround to fix the issue with the image style on web.
       style={
         Platform.OS === 'web'
-          ? { height: 'revert-layer', width: 'revert-layer' }
+          ? ({ height: 'revert-layer', width: 'revert-layer' } as any)
           : undefined
       }
     />
@@ -168,7 +167,7 @@ type IAvatarGroupProps = React.ComponentPropsWithoutRef<typeof UIAvatar.Group> &
   VariantProps<typeof avatarGroupStyle>;
 
 const AvatarGroup = React.forwardRef<
-  React.ComponentRef<typeof UIAvatar.Group>,
+  any,
   IAvatarGroupProps
 >(function AvatarGroup({ className, ...props }, ref) {
   return (

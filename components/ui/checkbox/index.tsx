@@ -39,7 +39,6 @@ const IconWrapper = React.forwardRef<
 
 const SCOPE = 'CHECKBOX';
 const UICheckbox = createCheckbox({
-  // @ts-expect-error : internal implementation for r-19/react-native-web
   Root:
     Platform.OS === 'web'
       ? withStyleContext(View, SCOPE)
@@ -48,7 +47,7 @@ const UICheckbox = createCheckbox({
   Icon: IconWrapper,
   Label: LabelWrapper,
   Indicator: IndicatorWrapper,
-});
+} as any);
 
 cssInterop(PrimitiveIcon, {
   className: {
@@ -114,7 +113,7 @@ type ICheckboxProps = React.ComponentPropsWithoutRef<typeof UICheckbox> &
   VariantProps<typeof checkboxStyle>;
 
 const Checkbox = React.forwardRef<
-  React.ComponentRef<typeof UICheckbox>,
+  any,
   ICheckboxProps
 >(function Checkbox({ className, size = 'md', ...props }, ref) {
   return (
@@ -138,7 +137,7 @@ type ICheckboxIndicatorProps = React.ComponentPropsWithoutRef<
   VariantProps<typeof checkboxIndicatorStyle>;
 
 const CheckboxIndicator = React.forwardRef<
-  React.ComponentRef<typeof UICheckbox.Indicator>,
+  any,
   ICheckboxIndicatorProps
 >(function CheckboxIndicator({ className, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -162,7 +161,7 @@ type ICheckboxLabelProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof checkboxLabelStyle>;
 const CheckboxLabel = React.forwardRef<
-  React.ComponentRef<typeof UICheckbox.Label>,
+  any,
   ICheckboxLabelProps
 >(function CheckboxLabel({ className, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -186,7 +185,7 @@ type ICheckboxIconProps = React.ComponentPropsWithoutRef<
   VariantProps<typeof checkboxIconStyle>;
 
 const CheckboxIcon = React.forwardRef<
-  React.ComponentRef<typeof UICheckbox.Icon>,
+  any,
   ICheckboxIconProps
 >(function CheckboxIcon({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);

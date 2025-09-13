@@ -216,7 +216,7 @@ type IFormControlLabelAstrickProps = React.ComponentPropsWithoutRef<
   VariantProps<typeof formControlLabelAstrickStyle>;
 
 const FormControlLabelAstrick = React.forwardRef<
-  React.ComponentRef<typeof Text>,
+  any,
   IFormControlLabelAstrickProps
 >(function FormControlLabelAstrick({ className, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -262,7 +262,7 @@ type IFormControlProps = React.ComponentProps<typeof UIFormControl> &
   VariantProps<typeof formControlStyle>;
 
 const FormControl = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl>,
+  any,
   IFormControlProps
 >(function FormControl({ className, size = 'md', ...props }, ref) {
   return (
@@ -279,7 +279,7 @@ type IFormControlErrorProps = React.ComponentProps<typeof UIFormControl.Error> &
   VariantProps<typeof formControlErrorStyle>;
 
 const FormControlError = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Error>,
+  any,
   IFormControlErrorProps
 >(function FormControlError({ className, ...props }, ref) {
   return (
@@ -297,7 +297,7 @@ type IFormControlErrorTextProps = React.ComponentProps<
   VariantProps<typeof formControlErrorTextStyle>;
 
 const FormControlErrorText = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Error.Text>,
+  any,
   IFormControlErrorTextProps
 >(function FormControlErrorText({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -323,7 +323,7 @@ type IFormControlErrorIconProps = React.ComponentProps<
   };
 
 const FormControlErrorIcon = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Error.Icon>,
+  any,
   IFormControlErrorIconProps
 >(function FormControlErrorIcon({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -365,7 +365,7 @@ type IFormControlLabelProps = React.ComponentProps<typeof UIFormControl.Label> &
   VariantProps<typeof formControlLabelStyle>;
 
 const FormControlLabel = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Label>,
+  any,
   IFormControlLabelProps
 >(function FormControlLabel({ className, ...props }, ref) {
   return (
@@ -383,7 +383,7 @@ type IFormControlLabelTextProps = React.ComponentProps<
   VariantProps<typeof formControlLabelTextStyle>;
 
 const FormControlLabelText = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Label.Text>,
+  any,
   IFormControlLabelTextProps
 >(function FormControlLabelText({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);
@@ -407,7 +407,7 @@ type IFormControlHelperProps = React.ComponentProps<
   VariantProps<typeof formControlHelperStyle>;
 
 const FormControlHelper = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Helper>,
+  any,
   IFormControlHelperProps
 >(function FormControlHelper({ className, ...props }, ref) {
   return (
@@ -427,7 +427,7 @@ type IFormControlHelperTextProps = React.ComponentProps<
   VariantProps<typeof formControlHelperTextStyle>;
 
 const FormControlHelperText = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl.Helper.Text>,
+  any,
   IFormControlHelperTextProps
 >(function FormControlHelperText({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext(SCOPE);

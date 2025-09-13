@@ -27,7 +27,7 @@ import {
 import { Pressable, View, TextInput } from 'react-native';
 
 const SelectTriggerWrapper = React.forwardRef<
-  React.ComponentRef<typeof Pressable>,
+  any,
   React.ComponentProps<typeof Pressable>
 >(function SelectTriggerWrapper({ ...props }, ref) {
   return <Pressable {...props} ref={ref} />;
@@ -134,7 +134,7 @@ type ISelectProps = VariantProps<typeof selectStyle> &
   React.ComponentProps<typeof UISelect> & { className?: string };
 
 const Select = React.forwardRef<
-  React.ComponentRef<typeof UISelect>,
+  any,
   ISelectProps
 >(function Select({ className, ...props }, ref) {
   return (
@@ -152,7 +152,7 @@ type ISelectTriggerProps = VariantProps<typeof selectTriggerStyle> &
   React.ComponentProps<typeof UISelect.Trigger> & { className?: string };
 
 const SelectTrigger = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Trigger>,
+  any,
   ISelectTriggerProps
 >(function SelectTrigger(
   { className, size = 'md', variant = 'outline', ...props },
@@ -176,7 +176,7 @@ type ISelectInputProps = VariantProps<typeof selectInputStyle> &
   React.ComponentProps<typeof UISelect.Input> & { className?: string };
 
 const SelectInput = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Input>,
+  any,
   ISelectInputProps
 >(function SelectInput({ className, ...props }, ref) {
   const { size: parentSize, variant: parentVariant } = useStyleContext();
@@ -199,7 +199,7 @@ type ISelectIcon = VariantProps<typeof selectIconStyle> &
   React.ComponentProps<typeof UISelect.Icon> & { className?: string };
 
 const SelectIcon = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Icon>,
+  any,
   ISelectIcon
 >(function SelectIcon({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext();
@@ -213,8 +213,7 @@ const SelectIcon = React.forwardRef<
       />
     );
   } else if (
-    //@ts-expect-error : web only
-    (props?.height !== undefined || props?.width !== undefined) &&
+    ((props as any)?.height !== undefined || (props as any)?.width !== undefined) &&
     size === undefined
   ) {
     return (

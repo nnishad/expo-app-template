@@ -45,7 +45,7 @@ type ITableDataProps = React.ComponentProps<typeof View | typeof Text> & {
 type ITableCaptionProps = React.ComponentProps<typeof ExpoTCaption>;
 
 const Table = React.forwardRef<
-  React.ComponentRef<typeof ExpoTable>,
+  any,
   ITableProps
 >(({ className, ...props }, ref) => {
   return (
@@ -58,7 +58,7 @@ const Table = React.forwardRef<
 });
 
 const TableHeader = React.forwardRef<
-  React.ComponentRef<typeof ExpoTHead>,
+  any,
   ITableHeaderProps
 >(function TableHeader({ className, ...props }, ref) {
   const contextValue = useMemo(() => {
@@ -78,7 +78,7 @@ const TableHeader = React.forwardRef<
 });
 
 const TableBody = React.forwardRef<
-  React.ComponentRef<typeof ExpoTBody>,
+  any,
   ITableBodyProps
 >(function TableBody({ className, ...props }, ref) {
   return (
@@ -91,7 +91,7 @@ const TableBody = React.forwardRef<
 });
 
 const TableFooter = React.forwardRef<
-  React.ComponentRef<typeof ExpoTFoot>,
+  any,
   ITableFooterProps
 >(function TableFooter({ className, ...props }, ref) {
   const contextValue = useMemo(() => {
@@ -111,7 +111,7 @@ const TableFooter = React.forwardRef<
 });
 
 const TableHead = React.forwardRef<
-  React.ComponentRef<typeof View | typeof Text>,
+  any,
   ITableHeadProps
 >(function TableHead({ useRNView = false, className, ...props }, ref) {
   if (useRNView) {
@@ -134,7 +134,7 @@ const TableHead = React.forwardRef<
 });
 
 const TableRow = React.forwardRef<
-  React.ComponentRef<typeof ExpoTR>,
+  any,
   ITableRowProps
 >(function TableRow({ className, ...props }, ref) {
   const { isHeaderRow } = useContext(TableHeaderContext);
@@ -154,7 +154,7 @@ const TableRow = React.forwardRef<
 });
 
 const TableData = React.forwardRef<
-  React.ComponentRef<typeof View | typeof Text>,
+  any,
   ITableDataProps
 >(function TableData({ useRNView = false, className, ...props }, ref) {
   if (useRNView) {
@@ -177,7 +177,7 @@ const TableData = React.forwardRef<
 });
 
 const TableCaption = React.forwardRef<
-  React.ComponentRef<typeof ExpoTCaption>,
+  any,
   ITableCaptionProps
 >(({ className, ...props }, ref) => {
   return (
